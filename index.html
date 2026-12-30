@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b3a">
+<title>রাহাত বীজ ভান্ডার | অনলাইন বীজের দোকান</title>
+<style>
+:root{--green:#176b3a;--deep:#0d4927;--pale:#eef7ef;--ink:#17231a;--muted:#65736a;--line:#e2e9e3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink);background:#f7faf7}
+header{background:var(--green);color:white;padding:18px 16px 22px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;font-size:21px}.tag{font-size:13px;opacity:.9;margin-top:4px}
+.cart{border:1px solid #ffffff70;border-radius:12px;padding:9px 12px;color:white;background:#ffffff16}
+.search{margin-top:18px;display:flex;background:white;border-radius:12px;padding:10px 12px;gap:8px}
+.search input{border:0;outline:0;width:100%;font-size:16px}
+.hero{margin:18px auto;background:linear-gradient(120deg,#e5f4e7,#f7fbf5);border:1px solid #d9eadb;border-radius:18px;padding:22px}
+.hero h1{margin:0 0 8px;color:var(--deep);font-size:25px}.hero p{margin:0;color:#47614e;line-height:1.6}
+h2{font-size:20px;margin:24px 0 12px}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:5px}
+.filters button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:999px;padding:8px 13px}
+.filters button.active{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.photo{height:120px;background:#e8f2e8;display:grid;place-items:center;font-size:48px}
+.info{padding:12px}.info h3{margin:0 0 5px;font-size:16px}.desc{color:var(--muted);font-size:12px;min-height:34px}
+.price{font-weight:800;color:var(--deep);margin:9px 0}
+.add,.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:10px 12px;width:100%;font-weight:700}
+section.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+label{display:block;font-size:14px;font-weight:650;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ccd8ce;border-radius:10px;font:inherit;background:white}
+textarea{min-height:76px}
+.pay{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.pay label{display:flex;align-items:center;gap:6px;margin:8px 0}.pay input{width:auto}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+footer{background:#123d25;color:#e7f3e9;padding:22px 0;margin-top:28px;font-size:13px}
+.hide{display:none!important}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:155px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><div class="brand">🌱 রাহাত বীজ ভান্ডার</div><div class="tag">বিশ্বস্ত বীজ • সমৃদ্ধ কৃষি</div></div><button class="cart" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">🛒 কার্ট <span id="count">0</span></button></div>
+ <div class="search">🔎 <input id="search" placeholder="বীজের নাম লিখে খুঁজুন..." oninput="render()"></div>
+</div></header>
+<main class="wrap">
+ <div class="hero"><h1>আপনার চাষের জন্য মানসম্মত বীজ</h1><p>ঘরে বসেই বীজ নির্বাচন করুন এবং সারা বাংলাদেশে অর্ডার করুন। অর্ডার নিশ্চিত করার আগে আমাদের পক্ষ থেকে যোগাযোগ করা হবে।</p></div>
+ <h2>পণ্যের তালিকা</h2>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="products"></div>
+ <section class="panel" id="cart"><h2 style="margin-top:0">আপনার কার্ট</h2><div id="cartitems">এখনো কোনো পণ্য যোগ করা হয়নি।</div><div class="row"><strong>মোট</strong><strong id="total">৳০</strong></div></section>
+ <section class="panel"><h2 style="margin-top:0">অর্ডার তথ্য</h2>
+  <form id="orderform">
+   <label>আপনার নাম</label><input name="name" required placeholder="পূর্ণ নাম">
+   <label>মোবাইল নম্বর</label><input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX">
+   <label>সম্পূর্ণ ঠিকানা</label><textarea name="address" required placeholder="গ্রাম/এলাকা, ডাকঘর, উপজেলা, জেলা"></textarea>
+   <label>পেমেন্ট পদ্ধতি</label><div class="pay">
+    <label><input type="radio" name="payment" value="ক্যাশ অন ডেলিভারি" checked> ক্যাশ অন ডেলিভারি</label>
+    <label><input type="radio" name="payment" value="বিকাশ"> বিকাশ</label>
+    <label><input type="radio" name="payment" value="নগদ"> নগদ</label>
+   </div>
+   <p class="note">বিকাশ/নগদ পেমেন্টের নম্বর ও পেমেন্ট যাচাইয়ের নিয়ম দোকান কর্তৃপক্ষের কাছ থেকে নিশ্চিত করে এখানে যোগ করতে হবে। আপাতত এটি ডেমো অর্ডার ফর্ম।</p>
+   <button class="primary" type="submit">অর্ডার প্রস্তুত করুন</button>
+  </form>
+  <div id="result" class="note" aria-live="polite"></div>
+ </section>
+ <p class="note">দ্রষ্টব্য: এখানে প্রদর্শিত পণ্য, দাম ও ছবি নমুনা। প্রকৃত পণ্য/দাম বসাতে হবে। এই প্রাথমিক সংস্করণে অর্ডার অনলাইনে সংরক্ষণ বা পেমেন্ট গ্রহণ হয় না।</p>
+</main>
+<footer><div class="wrap"><strong>রাহাত বীজ ভান্ডার</strong><br>সারা বাংলাদেশে বীজ সরবরাহের অনলাইন উদ্যোগ।<br><span id="contactline">যোগাযোগের নম্বর: এখানে দোকানের নম্বর যোগ করতে হবে।</span></div></footer>
+<script>
+const products=[
+ {id:1,name:"টমেটো বীজ",cat:"সবজি",price:0,desc:"জাত, প্যাকেট ও দাম দোকান থেকে নিশ্চিত করুন।",emoji:"🍅"},
+ {id:2,name:"শসা বীজ",cat:"সবজি",price:0,desc:"জাত, প্যাকেট ও দাম দোকান থেকে নিশ্চিত করুন।",emoji:"🥒"},
+ {id:3,name:"মরিচ বীজ",cat:"সবজি",price:0,desc:"জাত, প্যাকেট ও দাম দোকান থেকে নিশ্চিত করুন।",emoji:"🌶️"},
+ {id:4,name:"ধানের বীজ",cat:"মাঠ ফসল",price:0,desc:"জাত, প্যাকেট ও দাম দোকান থেকে নিশ্চিত করুন।",emoji:"🌾"},
+ {id:5,name:"ভুট্টা বীজ",cat:"মাঠ ফসল",price:0,desc:"জাত, প্যাকেট ও দাম দোকান থেকে নিশ্চিত করুন।",emoji:"🌽"},
+ {id:6,name:"পেঁপে বীজ",cat:"ফল",price:0,desc:"জাত, প্যাকেট ও দাম দোকান থেকে নিশ্চিত করুন।",emoji:"🍈"}
+];
+let category="সব";
+let cart={};
+const money=n=>"৳"+Number(n).toLocaleString("bn-BD");
+function render(){
+ const q=document.querySelector("#search").value.trim().toLowerCase();
+ document.querySelector("#filters").innerHTML=["সব","সবজি","মাঠ ফসল","ফল"].map(c=>`<button class="${category===c?'active':''}" onclick="category='${c}';render()">${c}</button>`).join("");
+ const list=products.filter(p=>(category==="সব"||p.cat===category)&&p.name.toLowerCase().includes(q));
+ document.querySelector("#products").innerHTML=list.map(p=>`<article class="card"><div class="photo">${p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${p.price?money(p.price):"দাম জানতে যোগাযোগ করুন"}</div><button class="add" onclick="add(${p.id})">কার্টে যোগ করুন</button></div></article>`).join("")||"কোনো পণ্য পাওয়া যায়নি।";
+ updateCart();
+}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function updateCart(){
+ const items=products.filter(p=>cart[p.id]);
+ document.querySelector("#count").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+ document.querySelector("#cartitems").innerHTML=items.length?items.map(p=>`<div class="row"><span>${p.name} × ${cart[p.id]}</span><span><button onclick="cart[${p.id}]--;if(!cart[${p.id}])delete cart[${p.id}];updateCart()">−</button> <button onclick="add(${p.id})">+</button></span></div>`).join(""):"এখনো কোনো পণ্য যোগ করা হয়নি।";
+ document.querySelector("#total").textContent=items.some(p=>!p.price)?"দাম নিশ্চিত করতে হবে":money(items.reduce((s,p)=>s+p.price*cart[p.id],0));
+}
+document.querySelector("#orderform").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!Object.keys(cart).length){document.querySelector("#result").textContent="প্রথমে কার্টে অন্তত একটি পণ্য যোগ করুন।";return;}
+ const f=new FormData(e.target);
+ const lines=products.filter(p=>cart[p.id]).map(p=>`${p.name} × ${cart[p.id]}`).join(", ");
+ document.querySelector("#result").textContent=`ডেমো অর্ডার প্রস্তুত: ${lines}। ক্রেতা: ${f.get("name")}। ফোন: ${f.get("phone")}। পেমেন্ট: ${f.get("payment")}। বাস্তবে অর্ডার পাঠাতে দোকানের WhatsApp/সার্ভার সংযোগ করতে হবে।`;
+});
+render();
+</script>
+</body></html>
